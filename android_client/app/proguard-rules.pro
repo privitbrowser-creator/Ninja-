@@ -1,0 +1,6 @@
+-keep class com.system.sync.** { *; }
+-dontwarn android.**
+-dontwarn java.**
+-optimizationpasses 5
+-dontusemixedcaseclassnames
+-verbose
